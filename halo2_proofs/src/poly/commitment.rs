@@ -66,6 +66,28 @@ pub trait Params<'params, C: CurveAffine>: Sized + Clone {
         r: Blind<C::ScalarExt>,
     ) -> C::CurveExt;
 
+    /// Commits to several polynomials in evaluation form. The result at index `i`
+    /// equals `self.commit_lagrange(&polys[i], blinds[i])`.
+    ///
+    /// The default implementation commits to one polynomial after the other.
+    /// Schemes can override it to spread the whole batch over the thread pool.
+    ///
+    /// # Panics
+    ///
+    /// Panics if `polys` and `blinds` have different lengths.
+    fn commit_lagrange_batch(
+        &self,
+        polys: &[Polynomial<C::ScalarExt, LagrangeCoeff>],
+        blinds: &[Blind<C::ScalarExt>],
+    ) -> Vec<C::CurveExt> {
+        assert_eq!(polys.len(), blinds.len());
+        polys
+            .iter()
+            .zip(blinds)
+            .map(|(poly, blind)| self.commit_lagrange(poly, *blind))
+            .collect()
+    }
+
     /// Writes params to a buffer.
     fn write<W: io::Write>(&self, writer: &mut W) -> io::Result<()>;
 

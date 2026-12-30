@@ -173,6 +173,92 @@ pub fn best_multiexp<C: CurveAffine>(coeffs: &[C::Scalar], bases: &[C]) -> C::Cu
     }
 }
 
+/// Performs one multi-exponentiation per entry of `columns`, all against the same
+/// `bases`, and returns the results in the order of `columns`.
+///
+/// Each result equals `best_multiexp(column, &bases[..column.len()])`. The
+/// difference is how the work is spread over the thread pool. [`best_multiexp`]
+/// cuts every multi-exponentiation into one chunk per thread and waits for the
+/// slowest chunk before the caller can start the next one. This function
+/// schedules all columns at once and only cuts a column when there are not
+/// enough whole columns left to occupy every thread:
+///
+/// * With `t` threads and `m` columns, the first `m - m % t` columns are each
+///   evaluated by a single task. Pippenger's bucket method costs less per point
+///   on longer inputs, so not cutting them saves group operations as well as
+///   synchronisation.
+/// * The remaining `r = m % t` columns are cut into `t / gcd(r, t)` chunks each,
+///   which is the coarsest cut that divides evenly over `t` threads. It is never
+///   finer than the cut [`best_multiexp`] makes.
+///
+/// Every thread working on a whole column holds that column's scalars in
+/// canonical form, so peak memory grows by up to `t - 1` columns compared to
+/// calling [`best_multiexp`] in a loop.
+///
+/// # Panics
+///
+/// Panics if a column is longer than `bases`.
+pub fn best_multiexp_batch<C: CurveAffine>(columns: &[&[C::Scalar]], bases: &[C]) -> Vec<C::Curve> {
+    for column in columns {
+        assert!(column.len() <= bases.len());
+    }
+
+    let num_threads = multicore::current_num_threads();
+    let num_whole = columns.len() - columns.len() % num_threads;
+
+    // One accumulator per task, so that tasks never share mutable state.
+    let mut partials: Vec<Vec<C::Curve>> = columns
+        .iter()
+        .enumerate()
+        .map(|(i, column)| {
+            // Like `best_multiexp`, leave tiny inputs in one piece.
+            let num_chunks = if i < num_whole || column.len() <= num_threads {
+                1
+            } else {
+                chunks_per_leftover_column(columns.len() - num_whole, num_threads)
+            };
+            vec![C::Curve::identity(); num_chunks]
+        })
+        .collect();
+
+    // Whole columns take longest, so they have to start first: a whole column that
+    // starts last would leave the other threads idle. By default rayon runs the
+    // newest task of a thread first, hence the FIFO scope.
+    multicore::scope_fifo(|scope| {
+        for (column, partials) in columns.iter().zip(partials.iter_mut()) {
+            // Rounding up yields at most `partials.len()` chunks. `max(1)` covers
+            // empty columns, whose result stays the identity.
+            let chunk_size = ((column.len() + partials.len() - 1) / partials.len()).max(1);
+            for ((coeffs, bases), acc) in column
+                .chunks(chunk_size)
+                .zip(bases.chunks(chunk_size))
+                .zip(partials.iter_mut())
+            {
+                scope.spawn_fifo(move |_| multiexp_serial(coeffs, &bases[..coeffs.len()], acc));
+            }
+        }
+    });
+
+    partials
+        .into_iter()
+        .map(|partials| {
+            partials
+                .iter()
+                .fold(C::Curve::identity(), |acc, partial| acc + partial)
+        })
+        .collect()
+}
+
+/// Number of chunks to cut each of `leftover` columns into so that the chunks
+/// divide evenly over `num_threads` threads. Requires `0 < leftover < num_threads`.
+fn chunks_per_leftover_column(leftover: usize, num_threads: usize) -> usize {
+    let (mut gcd, mut rem) = (num_threads, leftover);
+    while rem != 0 {
+        (gcd, rem) = (rem, gcd % rem);
+    }
+    num_threads / gcd
+}
+
 /// Performs a radix-$2$ Fast-Fourier Transformation (FFT) on a vector of size
 /// $n = 2^k$, when provided `log_n` = $k$ and an element of multiplicative
 /// order $n$ called `omega` ($\omega$). The result is that the vector `a`, when
@@ -532,6 +618,57 @@ use rand_core::OsRng;
 
 #[cfg(test)]
 use crate::halo2curves::pasta::Fp;
+
+#[test]
+fn test_best_multiexp_batch() {
+    use crate::halo2curves::bn256::{Fr, G1Affine, G1};
+
+    let n = 200;
+    let bases = (0..n)
+        .map(|_| G1::random(OsRng).to_affine())
+        .collect::<Vec<G1Affine>>();
+    // Mix dense, sparse, all-zero, short and empty columns.
+    let columns = (0..11)
+        .map(|i| match i % 6 {
+            2 => vec![Fr::ZERO; n],
+            3 => (0..n)
+                .map(|row| if row % 50 == 0 { Fr::ONE } else { Fr::ZERO })
+                .collect(),
+            4 => (0..3).map(|_| Fr::random(OsRng)).collect(),
+            5 => vec![],
+            _ => (0..n).map(|_| Fr::random(OsRng)).collect(),
+        })
+        .collect::<Vec<Vec<Fr>>>();
+    let columns = columns.iter().map(|c| &c[..]).collect::<Vec<_>>();
+    let expected = columns
+        .iter()
+        .map(|column| best_multiexp(column, &bases[..column.len()]))
+        .collect::<Vec<G1>>();
+
+    // Cover more threads than columns, fewer, and both kinds of remainder.
+    for num_threads in [1, 2, 3, 4, 8, 16] {
+        let pool = rayon::ThreadPoolBuilder::new()
+            .num_threads(num_threads)
+            .build()
+            .unwrap();
+        for num_columns in 0..=columns.len() {
+            let actual = pool.install(|| best_multiexp_batch(&columns[..num_columns], &bases));
+            assert_eq!(actual, expected[..num_columns]);
+        }
+    }
+}
+
+#[test]
+fn test_chunks_per_leftover_column() {
+    for num_threads in 2..=64 {
+        for leftover in 1..num_threads {
+            let chunks = chunks_per_leftover_column(leftover, num_threads);
+            assert_eq!(leftover * chunks % num_threads, 0);
+            assert!((1..chunks).all(|finer| leftover * finer % num_threads != 0));
+            assert!(chunks <= num_threads);
+        }
+    }
+}
 
 #[test]
 fn test_lagrange_interpolate() {

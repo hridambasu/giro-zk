@@ -6,6 +6,18 @@ and this project adheres to Rust's notion of
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+### Added
+- `halo2_proofs::arithmetic::best_multiexp_batch`, which evaluates several
+  multi-exponentiations over the same bases.
+- `halo2_proofs::poly::commitment::Params::commit_lagrange_batch`, with a default
+  implementation and parallel overrides for KZG and IPA.
+- `halo2_proofs::plonk::{create_proof_with_strategy, AdviceCommitStrategy}`
+- `halo2_proofs::plonk::PHASE_SPAN_TARGET`, the target of the `tracing` spans that
+  now surround each phase of proof generation.
+
+### Changed
+- `halo2_proofs::plonk::create_proof` commits to the advice columns of a phase as
+  one batch. Proofs do not change.
 
 ## [0.2.0] - 2022-06-23
 ### Added

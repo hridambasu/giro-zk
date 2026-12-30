@@ -30,11 +30,73 @@ use crate::{
 };
 use group::prime::PrimeCurveAffine;
 
+/// Opens a [`tracing`] span that covers one phase of proof generation. The span
+/// closes when the returned guard is dropped or exited.
+macro_rules! phase_span {
+    ($name:literal) => {
+        tracing::info_span!(target: PHASE_SPAN_TARGET, $name).entered()
+    };
+}
+
+/// Target of the [`tracing`] spans that [`create_proof`] opens around its phases.
+/// Filter on it to time the phases without modifying the prover.
+pub const PHASE_SPAN_TARGET: &str = "halo2_proofs::prover_phase";
+
+/// How the prover schedules the commitments to the advice columns of a phase.
+///
+/// The choice affects running time only. For the same randomness and number of
+/// threads, every variant produces the same proof, byte for byte.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum AdviceCommitStrategy {
+    /// Commit to one column after the other. Threads only cooperate within a
+    /// single multi-exponentiation. This is what upstream halo2 does.
+    ColumnByColumn,
+    /// Hand all columns to the thread pool at once, through
+    /// [`Params::commit_lagrange_batch`].
+    #[default]
+    Batched,
+}
+
 /// This creates a proof for the provided `circuit` when given the public
 /// parameters `params` and the proving key [`ProvingKey`] that was
 /// generated previously for the same circuit. The provided `instances`
 /// are zero-padded internally.
+///
+/// Advice columns are committed with [`AdviceCommitStrategy::Batched`]. Use
+/// [`create_proof_with_strategy`] to choose another strategy.
 pub fn create_proof<
+    'params,
+    Scheme: CommitmentScheme,
+    P: Prover<'params, Scheme>,
+    E: EncodedChallenge<Scheme::Curve>,
+    R: RngCore,
+    T: TranscriptWrite<Scheme::Curve, E>,
+    ConcreteCircuit: Circuit<Scheme::Scalar>,
+>(
+    params: &'params Scheme::ParamsProver,
+    pk: &ProvingKey<Scheme::Curve>,
+    circuits: &[ConcreteCircuit],
+    instances: &[&[&[Scheme::Scalar]]],
+    rng: R,
+    transcript: &mut T,
+) -> Result<(), Error>
+where
+    Scheme::Scalar: WithSmallOrderMulGroup<3> + FromUniformBytes<64>,
+{
+    create_proof_with_strategy::<Scheme, P, E, R, T, ConcreteCircuit>(
+        params,
+        pk,
+        circuits,
+        instances,
+        rng,
+        transcript,
+        AdviceCommitStrategy::default(),
+    )
+}
+
+/// Same as [`create_proof`], with an explicit choice of how to schedule the
+/// advice commitments.
+pub fn create_proof_with_strategy<
     'params,
     Scheme: CommitmentScheme,
     P: Prover<'params, Scheme>,
@@ -49,6 +111,7 @@ pub fn create_proof<
     instances: &[&[&[Scheme::Scalar]]],
     mut rng: R,
     transcript: &mut T,
+    advice_commit_strategy: AdviceCommitStrategy,
 ) -> Result<(), Error>
 where
     Scheme::Scalar: WithSmallOrderMulGroup<3> + FromUniformBytes<64>,
@@ -332,6 +395,7 @@ where
                 };
 
                 // Synthesize the circuit to obtain the witness and other information.
+                let span = phase_span!("witness_generation");
                 ConcreteCircuit::FloorPlanner::synthesize(
                     &mut witness,
                     circuit,
@@ -353,8 +417,10 @@ where
                         })
                         .collect(),
                 );
+                span.exit();
 
                 // Add blinding factors to advice columns
+                let span = phase_span!("advice_commitment");
                 for (column_index, advice_values) in column_indices.iter().zip(&mut advice_values) {
                     if !witness.unblinded_advice.contains(column_index) {
                         for cell in &mut advice_values[unusable_rows_start..] {
@@ -379,11 +445,18 @@ where
                         }
                     })
                     .collect();
-                let advice_commitments_projective: Vec<_> = advice_values
-                    .iter()
-                    .zip(blinds.iter())
-                    .map(|(poly, blind)| params.commit_lagrange(poly, *blind))
-                    .collect();
+                // All randomness has been drawn at this point, so the scheduling of
+                // the commitments cannot influence the proof.
+                let advice_commitments_projective: Vec<_> = match advice_commit_strategy {
+                    AdviceCommitStrategy::ColumnByColumn => advice_values
+                        .iter()
+                        .zip(blinds.iter())
+                        .map(|(poly, blind)| params.commit_lagrange(poly, *blind))
+                        .collect(),
+                    AdviceCommitStrategy::Batched => {
+                        params.commit_lagrange_batch(&advice_values, &blinds)
+                    }
+                };
                 let mut advice_commitments =
                     vec![Scheme::Curve::identity(); advice_commitments_projective.len()];
                 <Scheme::Curve as CurveAffine>::CurveExt::batch_normalize(
@@ -392,6 +465,7 @@ where
                 );
                 let advice_commitments = advice_commitments;
                 drop(advice_commitments_projective);
+                span.exit();
 
                 for commitment in &advice_commitments {
                     transcript.write_point(*commitment)?;
@@ -424,6 +498,7 @@ where
     // Sample theta challenge for keeping lookup columns linearly independent
     let theta: ChallengeTheta<_> = transcript.squeeze_challenge_scalar();
 
+    let span = phase_span!("lookup_permuted_commitment");
     let lookups: Vec<Vec<lookup::prover::Permuted<Scheme::Curve>>> = instance
         .iter()
         .zip(advice.iter())
@@ -451,6 +526,8 @@ where
         })
         .collect::<Result<Vec<_>, _>>()?;
 
+    span.exit();
+
     // Sample beta challenge
     let beta: ChallengeBeta<_> = transcript.squeeze_challenge_scalar();
 
@@ -458,6 +535,7 @@ where
     let gamma: ChallengeGamma<_> = transcript.squeeze_challenge_scalar();
 
     // Commit to permutations.
+    let span = phase_span!("grand_product_commitment");
     let permutations: Vec<permutation::prover::Committed<Scheme::Curve>> = instance
         .iter()
         .zip(advice.iter())
@@ -516,13 +594,18 @@ where
         })
         .collect::<Result<Vec<_>, _>>()?;
 
+    span.exit();
+
     // Commit to the vanishing argument's random polynomial for blinding h(x_3)
+    let span = phase_span!("vanishing_commitment");
     let vanishing = vanishing::Argument::commit(params, domain, &mut rng, transcript)?;
+    span.exit();
 
     // Obtain challenge for keeping all separate gates linearly independent
     let y: ChallengeY<_> = transcript.squeeze_challenge_scalar();
 
     // Calculate the advice polys
+    let span = phase_span!("advice_ifft");
     let advice: Vec<AdviceSingle<Scheme::Curve, Coeff>> = advice
         .into_iter()
         .map(
@@ -541,7 +624,10 @@ where
         )
         .collect();
 
+    span.exit();
+
     // Evaluate the h(X) polynomial
+    let span = phase_span!("quotient_evaluation");
     let h_poly = pk.ev.evaluate_h(
         pk,
         &advice
@@ -562,11 +648,16 @@ where
         &permutations,
     );
 
+    span.exit();
+
     // Construct the vanishing argument's h(X) commitments
+    let span = phase_span!("quotient_commitment");
     let vanishing = vanishing.construct(params, domain, h_poly, &mut rng, transcript)?;
+    span.exit();
 
     let x: ChallengeX<_> = transcript.squeeze_challenge_scalar();
     let xn = x.pow([params.n()]);
+    let span = phase_span!("evaluation");
 
     if P::QUERY_INSTANCE {
         // Compute and hash instance evals for each circuit instance
@@ -657,6 +748,8 @@ where
         })
         .collect::<Result<Vec<_>, _>>()?;
 
+    span.exit();
+
     let instances = instance
         .iter()
         .zip(advice.iter())
@@ -707,6 +800,7 @@ where
         // We query the h(X) polynomial at x
         .chain(vanishing.open(x));
 
+    let _span = phase_span!("multiopen");
     let prover = P::new(params);
     prover
         .create_proof(rng, transcript, instances)

@@ -2,7 +2,7 @@ pub use rayon::{
     current_num_threads,
     iter::{IndexedParallelIterator, IntoParallelRefIterator},
     iter::{IntoParallelIterator, IntoParallelRefMutIterator, ParallelIterator},
-    join, scope,
+    join, scope, scope_fifo,
     slice::ParallelSliceMut,
     Scope,
 };

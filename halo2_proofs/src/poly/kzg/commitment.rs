@@ -1,4 +1,4 @@
-use crate::arithmetic::{best_multiexp, g_to_lagrange, parallelize};
+use crate::arithmetic::{best_multiexp, best_multiexp_batch, g_to_lagrange, parallelize};
 use crate::helpers::SerdeCurveAffine;
 use crate::poly::commitment::{Blind, CommitmentScheme, Params, ParamsProver, ParamsVerifier};
 use crate::poly::{Coeff, LagrangeCoeff, Polynomial};
@@ -309,6 +309,18 @@ where
         let size = scalars.len();
         assert!(bases.len() >= size);
         best_multiexp(&scalars, &bases[0..size])
+    }
+
+    fn commit_lagrange_batch(
+        &self,
+        polys: &[Polynomial<E::Fr, LagrangeCoeff>],
+        blinds: &[Blind<E::Fr>],
+    ) -> Vec<E::G1> {
+        // KZG commitments ignore the blind: hiding comes from the random values
+        // in the unusable rows.
+        assert_eq!(polys.len(), blinds.len());
+        let columns: Vec<&[E::Fr]> = polys.iter().map(|poly| &poly[..]).collect();
+        best_multiexp_batch(&columns, &self.g_lagrange)
     }
 
     /// Writes params to a buffer.

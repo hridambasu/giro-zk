@@ -3,7 +3,9 @@
 //!
 //! [halo]: https://eprint.iacr.org/2019/1021
 
-use crate::arithmetic::{best_multiexp, g_to_lagrange, parallelize, CurveAffine, CurveExt};
+use crate::arithmetic::{
+    best_multiexp, best_multiexp_batch, g_to_lagrange, parallelize, CurveAffine, CurveExt,
+};
 use crate::helpers::CurveRead;
 use crate::poly::commitment::{Blind, CommitmentScheme, Params, ParamsProver, ParamsVerifier};
 use crate::poly::ipa::msm::MSMIPA;
@@ -100,6 +102,25 @@ impl<'params, C: CurveAffine> Params<'params, C> for ParamsIPA<C> {
         tmp_bases.push(self.w);
 
         best_multiexp::<C>(&tmp_scalars, &tmp_bases)
+    }
+
+    fn commit_lagrange_batch(
+        &self,
+        polys: &[Polynomial<C::Scalar, LagrangeCoeff>],
+        blinds: &[Blind<C::Scalar>],
+    ) -> Vec<C::Curve> {
+        assert_eq!(polys.len(), blinds.len());
+        let columns: Vec<&[C::Scalar]> = polys.iter().map(|poly| &poly[..]).collect();
+        let mut commitments = best_multiexp_batch(&columns, &self.g_lagrange);
+
+        // Add the blinding term `[r] W`, which `commit_lagrange` folds into the
+        // multi-exponentiation instead.
+        parallelize(&mut commitments, |commitments, start| {
+            for (commitment, blind) in commitments.iter_mut().zip(&blinds[start..]) {
+                *commitment += self.w * blind.0;
+            }
+        });
+        commitments
     }
 
     /// Writes params to a buffer.
