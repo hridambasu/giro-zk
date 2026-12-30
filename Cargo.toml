@@ -1,3 +1,5 @@
 [workspace]
-members = ["halo2_proofs"]
+members = ["halo2_proofs", "prover-bench"]
+# Depends on zkevm-circuits, which needs its own patches and unstable compiler features.
+exclude = ["keccak-bench"]
 resolver = "2"

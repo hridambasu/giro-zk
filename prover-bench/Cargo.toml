@@ -1,0 +1,16 @@
+[package]
+name = "prover-bench"
+version = "0.1.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+description = "Per-phase timing of the halo2 prover under different advice commitment strategies"
+publish = false
+
+[dependencies]
+clap = { version = "4", features = ["derive"] }
+halo2_proofs = { path = "../halo2_proofs", features = ["circuit-params"] }
+rand_chacha = "0.3"
+rand_core = "0.6"
+rayon = "1.8"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", default-features = false, features = ["registry"] }
