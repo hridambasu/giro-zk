@@ -1,0 +1,3 @@
+[workspace]
+members = ["halo2_proofs"]
+resolver = "2"

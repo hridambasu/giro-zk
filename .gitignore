@@ -1,0 +1,6 @@
+/target
+/keccak-bench/target
+**/*.rs.bk
+.DS_Store
+.idea
+.vscode
