@@ -1,0 +1,881 @@
+k,advice_columns,threads,strategy,proof,phase,seconds
+14,3,1,column by column,0,witness_generation,0.013720
+14,3,1,column by column,0,advice_commitment,0.613465
+14,3,1,column by column,0,lookup_permuted_commitment,0.000001
+14,3,1,column by column,0,grand_product_commitment,0.000003
+14,3,1,column by column,0,vanishing_commitment,0.207887
+14,3,1,column by column,0,advice_ifft,0.014494
+14,3,1,column by column,0,quotient_evaluation,0.040464
+14,3,1,column by column,0,quotient_commitment,0.420720
+14,3,1,column by column,0,evaluation,0.004179
+14,3,1,column by column,0,multiopen,0.420422
+14,3,1,column by column,0,total,1.735824
+14,3,1,column by column,1,witness_generation,0.013427
+14,3,1,column by column,1,advice_commitment,0.613455
+14,3,1,column by column,1,lookup_permuted_commitment,0.000002
+14,3,1,column by column,1,grand_product_commitment,0.000003
+14,3,1,column by column,1,vanishing_commitment,0.207795
+14,3,1,column by column,1,advice_ifft,0.014482
+14,3,1,column by column,1,quotient_evaluation,0.040441
+14,3,1,column by column,1,quotient_commitment,0.420840
+14,3,1,column by column,1,evaluation,0.004206
+14,3,1,column by column,1,multiopen,0.420488
+14,3,1,column by column,1,total,1.735554
+14,3,1,column by column,2,witness_generation,0.013426
+14,3,1,column by column,2,advice_commitment,0.613609
+14,3,1,column by column,2,lookup_permuted_commitment,0.000001
+14,3,1,column by column,2,grand_product_commitment,0.000002
+14,3,1,column by column,2,vanishing_commitment,0.207829
+14,3,1,column by column,2,advice_ifft,0.014487
+14,3,1,column by column,2,quotient_evaluation,0.040524
+14,3,1,column by column,2,quotient_commitment,0.420890
+14,3,1,column by column,2,evaluation,0.004206
+14,3,1,column by column,2,multiopen,0.420500
+14,3,1,column by column,2,total,1.735904
+14,3,1,column by column,3,witness_generation,0.013464
+14,3,1,column by column,3,advice_commitment,0.613629
+14,3,1,column by column,3,lookup_permuted_commitment,0.000002
+14,3,1,column by column,3,grand_product_commitment,0.000003
+14,3,1,column by column,3,vanishing_commitment,0.207943
+14,3,1,column by column,3,advice_ifft,0.014500
+14,3,1,column by column,3,quotient_evaluation,0.040382
+14,3,1,column by column,3,quotient_commitment,0.421021
+14,3,1,column by column,3,evaluation,0.004181
+14,3,1,column by column,3,multiopen,0.420254
+14,3,1,column by column,3,total,1.735800
+14,3,1,column by column,4,witness_generation,0.013445
+14,3,1,column by column,4,advice_commitment,0.613965
+14,3,1,column by column,4,lookup_permuted_commitment,0.000001
+14,3,1,column by column,4,grand_product_commitment,0.000003
+14,3,1,column by column,4,vanishing_commitment,0.208110
+14,3,1,column by column,4,advice_ifft,0.014581
+14,3,1,column by column,4,quotient_evaluation,0.040583
+14,3,1,column by column,4,quotient_commitment,0.421039
+14,3,1,column by column,4,evaluation,0.004245
+14,3,1,column by column,4,multiopen,0.421213
+14,3,1,column by column,4,total,1.737614
+14,3,1,column by column,5,witness_generation,0.013451
+14,3,1,column by column,5,advice_commitment,0.613511
+14,3,1,column by column,5,lookup_permuted_commitment,0.000002
+14,3,1,column by column,5,grand_product_commitment,0.000003
+14,3,1,column by column,5,vanishing_commitment,0.207903
+14,3,1,column by column,5,advice_ifft,0.014516
+14,3,1,column by column,5,quotient_evaluation,0.040356
+14,3,1,column by column,5,quotient_commitment,0.420787
+14,3,1,column by column,5,evaluation,0.004193
+14,3,1,column by column,5,multiopen,0.420452
+14,3,1,column by column,5,total,1.735588
+14,3,1,column by column,6,witness_generation,0.013444
+14,3,1,column by column,6,advice_commitment,0.613484
+14,3,1,column by column,6,lookup_permuted_commitment,0.000002
+14,3,1,column by column,6,grand_product_commitment,0.000003
+14,3,1,column by column,6,vanishing_commitment,0.208078
+14,3,1,column by column,6,advice_ifft,0.014509
+14,3,1,column by column,6,quotient_evaluation,0.040393
+14,3,1,column by column,6,quotient_commitment,0.420752
+14,3,1,column by column,6,evaluation,0.004217
+14,3,1,column by column,6,multiopen,0.422400
+14,3,1,column by column,6,total,1.737708
+14,3,1,column by column,7,witness_generation,0.013419
+14,3,1,column by column,7,advice_commitment,0.613122
+14,3,1,column by column,7,lookup_permuted_commitment,0.000006
+14,3,1,column by column,7,grand_product_commitment,0.000003
+14,3,1,column by column,7,vanishing_commitment,0.207965
+14,3,1,column by column,7,advice_ifft,0.014500
+14,3,1,column by column,7,quotient_evaluation,0.040417
+14,3,1,column by column,7,quotient_commitment,0.420509
+14,3,1,column by column,7,evaluation,0.004165
+14,3,1,column by column,7,multiopen,0.420551
+14,3,1,column by column,7,total,1.735085
+14,3,1,column by column,8,witness_generation,0.013477
+14,3,1,column by column,8,advice_commitment,0.613649
+14,3,1,column by column,8,lookup_permuted_commitment,0.000002
+14,3,1,column by column,8,grand_product_commitment,0.000003
+14,3,1,column by column,8,vanishing_commitment,0.207958
+14,3,1,column by column,8,advice_ifft,0.014511
+14,3,1,column by column,8,quotient_evaluation,0.040440
+14,3,1,column by column,8,quotient_commitment,0.420896
+14,3,1,column by column,8,evaluation,0.004175
+14,3,1,column by column,8,multiopen,0.420566
+14,3,1,column by column,8,total,1.736104
+14,3,1,column by column,9,witness_generation,0.013484
+14,3,1,column by column,9,advice_commitment,0.613830
+14,3,1,column by column,9,lookup_permuted_commitment,0.000002
+14,3,1,column by column,9,grand_product_commitment,0.000003
+14,3,1,column by column,9,vanishing_commitment,0.207956
+14,3,1,column by column,9,advice_ifft,0.014530
+14,3,1,column by column,9,quotient_evaluation,0.040445
+14,3,1,column by column,9,quotient_commitment,0.421031
+14,3,1,column by column,9,evaluation,0.004211
+14,3,1,column by column,9,multiopen,0.420626
+14,3,1,column by column,9,total,1.736579
+14,3,1,column by column,10,witness_generation,0.013430
+14,3,1,column by column,10,advice_commitment,0.613595
+14,3,1,column by column,10,lookup_permuted_commitment,0.000002
+14,3,1,column by column,10,grand_product_commitment,0.000002
+14,3,1,column by column,10,vanishing_commitment,0.207970
+14,3,1,column by column,10,advice_ifft,0.014530
+14,3,1,column by column,10,quotient_evaluation,0.040426
+14,3,1,column by column,10,quotient_commitment,0.420697
+14,3,1,column by column,10,evaluation,0.004215
+14,3,1,column by column,10,multiopen,0.420662
+14,3,1,column by column,10,total,1.735947
+14,3,1,column by column,11,witness_generation,0.013477
+14,3,1,column by column,11,advice_commitment,0.613332
+14,3,1,column by column,11,lookup_permuted_commitment,0.000002
+14,3,1,column by column,11,grand_product_commitment,0.000003
+14,3,1,column by column,11,vanishing_commitment,0.208055
+14,3,1,column by column,11,advice_ifft,0.014516
+14,3,1,column by column,11,quotient_evaluation,0.040377
+14,3,1,column by column,11,quotient_commitment,0.421369
+14,3,1,column by column,11,evaluation,0.004154
+14,3,1,column by column,11,multiopen,0.420787
+14,3,1,column by column,11,total,1.736520
+14,3,1,column by column,12,witness_generation,0.013424
+14,3,1,column by column,12,advice_commitment,0.613526
+14,3,1,column by column,12,lookup_permuted_commitment,0.000002
+14,3,1,column by column,12,grand_product_commitment,0.000003
+14,3,1,column by column,12,vanishing_commitment,0.208164
+14,3,1,column by column,12,advice_ifft,0.014518
+14,3,1,column by column,12,quotient_evaluation,0.040362
+14,3,1,column by column,12,quotient_commitment,0.421100
+14,3,1,column by column,12,evaluation,0.004180
+14,3,1,column by column,12,multiopen,0.420880
+14,3,1,column by column,12,total,1.736581
+14,3,1,column by column,13,witness_generation,0.013438
+14,3,1,column by column,13,advice_commitment,0.613697
+14,3,1,column by column,13,lookup_permuted_commitment,0.000002
+14,3,1,column by column,13,grand_product_commitment,0.000002
+14,3,1,column by column,13,vanishing_commitment,0.208042
+14,3,1,column by column,13,advice_ifft,0.014534
+14,3,1,column by column,13,quotient_evaluation,0.040445
+14,3,1,column by column,13,quotient_commitment,0.421209
+14,3,1,column by column,13,evaluation,0.004236
+14,3,1,column by column,13,multiopen,0.421440
+14,3,1,column by column,13,total,1.737476
+14,3,1,column by column,14,witness_generation,0.013450
+14,3,1,column by column,14,advice_commitment,0.613356
+14,3,1,column by column,14,lookup_permuted_commitment,0.000002
+14,3,1,column by column,14,grand_product_commitment,0.000003
+14,3,1,column by column,14,vanishing_commitment,0.207923
+14,3,1,column by column,14,advice_ifft,0.014532
+14,3,1,column by column,14,quotient_evaluation,0.040493
+14,3,1,column by column,14,quotient_commitment,0.421077
+14,3,1,column by column,14,evaluation,0.004138
+14,3,1,column by column,14,multiopen,0.420536
+14,3,1,column by column,14,total,1.735925
+14,3,1,column by column,15,witness_generation,0.013410
+14,3,1,column by column,15,advice_commitment,0.613492
+14,3,1,column by column,15,lookup_permuted_commitment,0.000002
+14,3,1,column by column,15,grand_product_commitment,0.000003
+14,3,1,column by column,15,vanishing_commitment,0.208010
+14,3,1,column by column,15,advice_ifft,0.014523
+14,3,1,column by column,15,quotient_evaluation,0.040629
+14,3,1,column by column,15,quotient_commitment,0.421229
+14,3,1,column by column,15,evaluation,0.004269
+14,3,1,column by column,15,multiopen,0.420747
+14,3,1,column by column,15,total,1.736741
+14,3,1,column by column,16,witness_generation,0.013433
+14,3,1,column by column,16,advice_commitment,0.613655
+14,3,1,column by column,16,lookup_permuted_commitment,0.000001
+14,3,1,column by column,16,grand_product_commitment,0.000002
+14,3,1,column by column,16,vanishing_commitment,0.208018
+14,3,1,column by column,16,advice_ifft,0.014509
+14,3,1,column by column,16,quotient_evaluation,0.040448
+14,3,1,column by column,16,quotient_commitment,0.420901
+14,3,1,column by column,16,evaluation,0.004170
+14,3,1,column by column,16,multiopen,0.420852
+14,3,1,column by column,16,total,1.736429
+14,3,1,column by column,17,witness_generation,0.013434
+14,3,1,column by column,17,advice_commitment,0.613073
+14,3,1,column by column,17,lookup_permuted_commitment,0.000002
+14,3,1,column by column,17,grand_product_commitment,0.000003
+14,3,1,column by column,17,vanishing_commitment,0.207966
+14,3,1,column by column,17,advice_ifft,0.014509
+14,3,1,column by column,17,quotient_evaluation,0.040470
+14,3,1,column by column,17,quotient_commitment,0.421245
+14,3,1,column by column,17,evaluation,0.004222
+14,3,1,column by column,17,multiopen,0.420787
+14,3,1,column by column,17,total,1.736137
+14,3,1,column by column,18,witness_generation,0.013444
+14,3,1,column by column,18,advice_commitment,0.614207
+14,3,1,column by column,18,lookup_permuted_commitment,0.000002
+14,3,1,column by column,18,grand_product_commitment,0.000003
+14,3,1,column by column,18,vanishing_commitment,0.208003
+14,3,1,column by column,18,advice_ifft,0.014499
+14,3,1,column by column,18,quotient_evaluation,0.040545
+14,3,1,column by column,18,quotient_commitment,0.420894
+14,3,1,column by column,18,evaluation,0.004241
+14,3,1,column by column,18,multiopen,0.420608
+14,3,1,column by column,18,total,1.736880
+14,3,1,column by column,19,witness_generation,0.013444
+14,3,1,column by column,19,advice_commitment,0.613419
+14,3,1,column by column,19,lookup_permuted_commitment,0.000002
+14,3,1,column by column,19,grand_product_commitment,0.000003
+14,3,1,column by column,19,vanishing_commitment,0.207930
+14,3,1,column by column,19,advice_ifft,0.014500
+14,3,1,column by column,19,quotient_evaluation,0.040451
+14,3,1,column by column,19,quotient_commitment,0.421109
+14,3,1,column by column,19,evaluation,0.004190
+14,3,1,column by column,19,multiopen,0.420850
+14,3,1,column by column,19,total,1.736333
+14,3,1,batched,0,witness_generation,0.013616
+14,3,1,batched,0,advice_commitment,0.613906
+14,3,1,batched,0,lookup_permuted_commitment,0.000001
+14,3,1,batched,0,grand_product_commitment,0.000002
+14,3,1,batched,0,vanishing_commitment,0.207792
+14,3,1,batched,0,advice_ifft,0.014539
+14,3,1,batched,0,quotient_evaluation,0.040466
+14,3,1,batched,0,quotient_commitment,0.420953
+14,3,1,batched,0,evaluation,0.004187
+14,3,1,batched,0,multiopen,0.420331
+14,3,1,batched,0,total,1.736288
+14,3,1,batched,1,witness_generation,0.013405
+14,3,1,batched,1,advice_commitment,0.613631
+14,3,1,batched,1,lookup_permuted_commitment,0.000002
+14,3,1,batched,1,grand_product_commitment,0.000003
+14,3,1,batched,1,vanishing_commitment,0.207683
+14,3,1,batched,1,advice_ifft,0.014557
+14,3,1,batched,1,quotient_evaluation,0.040413
+14,3,1,batched,1,quotient_commitment,0.421050
+14,3,1,batched,1,evaluation,0.004166
+14,3,1,batched,1,multiopen,0.420647
+14,3,1,batched,1,total,1.736010
+14,3,1,batched,2,witness_generation,0.013420
+14,3,1,batched,2,advice_commitment,0.613756
+14,3,1,batched,2,lookup_permuted_commitment,0.000002
+14,3,1,batched,2,grand_product_commitment,0.000003
+14,3,1,batched,2,vanishing_commitment,0.207855
+14,3,1,batched,2,advice_ifft,0.014508
+14,3,1,batched,2,quotient_evaluation,0.040449
+14,3,1,batched,2,quotient_commitment,0.420870
+14,3,1,batched,2,evaluation,0.004135
+14,3,1,batched,2,multiopen,0.420695
+14,3,1,batched,2,total,1.736150
+14,3,1,batched,3,witness_generation,0.013412
+14,3,1,batched,3,advice_commitment,0.613841
+14,3,1,batched,3,lookup_permuted_commitment,0.000002
+14,3,1,batched,3,grand_product_commitment,0.000003
+14,3,1,batched,3,vanishing_commitment,0.207795
+14,3,1,batched,3,advice_ifft,0.014486
+14,3,1,batched,3,quotient_evaluation,0.040420
+14,3,1,batched,3,quotient_commitment,0.420964
+14,3,1,batched,3,evaluation,0.004185
+14,3,1,batched,3,multiopen,0.420694
+14,3,1,batched,3,total,1.736246
+14,3,1,batched,4,witness_generation,0.013446
+14,3,1,batched,4,advice_commitment,0.614121
+14,3,1,batched,4,lookup_permuted_commitment,0.000002
+14,3,1,batched,4,grand_product_commitment,0.000003
+14,3,1,batched,4,vanishing_commitment,0.208039
+14,3,1,batched,4,advice_ifft,0.014509
+14,3,1,batched,4,quotient_evaluation,0.040533
+14,3,1,batched,4,quotient_commitment,0.421423
+14,3,1,batched,4,evaluation,0.004223
+14,3,1,batched,4,multiopen,0.421154
+14,3,1,batched,4,total,1.737903
+14,3,1,batched,5,witness_generation,0.013404
+14,3,1,batched,5,advice_commitment,0.614412
+14,3,1,batched,5,lookup_permuted_commitment,0.000002
+14,3,1,batched,5,grand_product_commitment,0.000002
+14,3,1,batched,5,vanishing_commitment,0.207807
+14,3,1,batched,5,advice_ifft,0.014514
+14,3,1,batched,5,quotient_evaluation,0.040479
+14,3,1,batched,5,quotient_commitment,0.420962
+14,3,1,batched,5,evaluation,0.004204
+14,3,1,batched,5,multiopen,0.420606
+14,3,1,batched,5,total,1.736849
+14,3,1,batched,6,witness_generation,0.013441
+14,3,1,batched,6,advice_commitment,0.613623
+14,3,1,batched,6,lookup_permuted_commitment,0.000002
+14,3,1,batched,6,grand_product_commitment,0.000003
+14,3,1,batched,6,vanishing_commitment,0.207888
+14,3,1,batched,6,advice_ifft,0.014492
+14,3,1,batched,6,quotient_evaluation,0.040458
+14,3,1,batched,6,quotient_commitment,0.421172
+14,3,1,batched,6,evaluation,0.004212
+14,3,1,batched,6,multiopen,0.420651
+14,3,1,batched,6,total,1.736441
+14,3,1,batched,7,witness_generation,0.013420
+14,3,1,batched,7,advice_commitment,0.613700
+14,3,1,batched,7,lookup_permuted_commitment,0.000002
+14,3,1,batched,7,grand_product_commitment,0.000002
+14,3,1,batched,7,vanishing_commitment,0.207904
+14,3,1,batched,7,advice_ifft,0.014504
+14,3,1,batched,7,quotient_evaluation,0.040451
+14,3,1,batched,7,quotient_commitment,0.421107
+14,3,1,batched,7,evaluation,0.004143
+14,3,1,batched,7,multiopen,0.420688
+14,3,1,batched,7,total,1.736354
+14,3,1,batched,8,witness_generation,0.013414
+14,3,1,batched,8,advice_commitment,0.613807
+14,3,1,batched,8,lookup_permuted_commitment,0.000001
+14,3,1,batched,8,grand_product_commitment,0.000003
+14,3,1,batched,8,vanishing_commitment,0.207860
+14,3,1,batched,8,advice_ifft,0.014522
+14,3,1,batched,8,quotient_evaluation,0.040431
+14,3,1,batched,8,quotient_commitment,0.421261
+14,3,1,batched,8,evaluation,0.004196
+14,3,1,batched,8,multiopen,0.420608
+14,3,1,batched,8,total,1.736592
+14,3,1,batched,9,witness_generation,0.013530
+14,3,1,batched,9,advice_commitment,0.613446
+14,3,1,batched,9,lookup_permuted_commitment,0.000001
+14,3,1,batched,9,grand_product_commitment,0.000003
+14,3,1,batched,9,vanishing_commitment,0.207914
+14,3,1,batched,9,advice_ifft,0.014498
+14,3,1,batched,9,quotient_evaluation,0.040427
+14,3,1,batched,9,quotient_commitment,0.420746
+14,3,1,batched,9,evaluation,0.004175
+14,3,1,batched,9,multiopen,0.420702
+14,3,1,batched,9,total,1.735875
+14,3,1,batched,10,witness_generation,0.013428
+14,3,1,batched,10,advice_commitment,0.613569
+14,3,1,batched,10,lookup_permuted_commitment,0.000002
+14,3,1,batched,10,grand_product_commitment,0.000003
+14,3,1,batched,10,vanishing_commitment,0.208044
+14,3,1,batched,10,advice_ifft,0.014506
+14,3,1,batched,10,quotient_evaluation,0.040441
+14,3,1,batched,10,quotient_commitment,0.420881
+14,3,1,batched,10,evaluation,0.004197
+14,3,1,batched,10,multiopen,0.420632
+14,3,1,batched,10,total,1.736138
+14,3,1,batched,11,witness_generation,0.013411
+14,3,1,batched,11,advice_commitment,0.613882
+14,3,1,batched,11,lookup_permuted_commitment,0.000002
+14,3,1,batched,11,grand_product_commitment,0.000003
+14,3,1,batched,11,vanishing_commitment,0.208090
+14,3,1,batched,11,advice_ifft,0.014520
+14,3,1,batched,11,quotient_evaluation,0.040467
+14,3,1,batched,11,quotient_commitment,0.421106
+14,3,1,batched,11,evaluation,0.004228
+14,3,1,batched,11,multiopen,0.421290
+14,3,1,batched,11,total,1.737435
+14,3,1,batched,12,witness_generation,0.013409
+14,3,1,batched,12,advice_commitment,0.613924
+14,3,1,batched,12,lookup_permuted_commitment,0.000001
+14,3,1,batched,12,grand_product_commitment,0.000002
+14,3,1,batched,12,vanishing_commitment,0.208066
+14,3,1,batched,12,advice_ifft,0.014581
+14,3,1,batched,12,quotient_evaluation,0.040491
+14,3,1,batched,12,quotient_commitment,0.421160
+14,3,1,batched,12,evaluation,0.004162
+14,3,1,batched,12,multiopen,0.420721
+14,3,1,batched,12,total,1.736968
+14,3,1,batched,13,witness_generation,0.013442
+14,3,1,batched,13,advice_commitment,0.613774
+14,3,1,batched,13,lookup_permuted_commitment,0.000002
+14,3,1,batched,13,grand_product_commitment,0.000003
+14,3,1,batched,13,vanishing_commitment,0.208061
+14,3,1,batched,13,advice_ifft,0.014507
+14,3,1,batched,13,quotient_evaluation,0.040594
+14,3,1,batched,13,quotient_commitment,0.421228
+14,3,1,batched,13,evaluation,0.004239
+14,3,1,batched,13,multiopen,0.420977
+14,3,1,batched,13,total,1.737267
+14,3,1,batched,14,witness_generation,0.013422
+14,3,1,batched,14,advice_commitment,0.614048
+14,3,1,batched,14,lookup_permuted_commitment,0.000002
+14,3,1,batched,14,grand_product_commitment,0.000003
+14,3,1,batched,14,vanishing_commitment,0.207978
+14,3,1,batched,14,advice_ifft,0.014528
+14,3,1,batched,14,quotient_evaluation,0.040609
+14,3,1,batched,14,quotient_commitment,0.421300
+14,3,1,batched,14,evaluation,0.004187
+14,3,1,batched,14,multiopen,0.420989
+14,3,1,batched,14,total,1.737532
+14,3,1,batched,15,witness_generation,0.013446
+14,3,1,batched,15,advice_commitment,0.614028
+14,3,1,batched,15,lookup_permuted_commitment,0.000002
+14,3,1,batched,15,grand_product_commitment,0.000003
+14,3,1,batched,15,vanishing_commitment,0.208304
+14,3,1,batched,15,advice_ifft,0.014533
+14,3,1,batched,15,quotient_evaluation,0.040464
+14,3,1,batched,15,quotient_commitment,0.421394
+14,3,1,batched,15,evaluation,0.004221
+14,3,1,batched,15,multiopen,0.420986
+14,3,1,batched,15,total,1.737826
+14,3,1,batched,16,witness_generation,0.013466
+14,3,1,batched,16,advice_commitment,0.613781
+14,3,1,batched,16,lookup_permuted_commitment,0.000001
+14,3,1,batched,16,grand_product_commitment,0.000003
+14,3,1,batched,16,vanishing_commitment,0.207911
+14,3,1,batched,16,advice_ifft,0.014553
+14,3,1,batched,16,quotient_evaluation,0.040432
+14,3,1,batched,16,quotient_commitment,0.421210
+14,3,1,batched,16,evaluation,0.004239
+14,3,1,batched,16,multiopen,0.421019
+14,3,1,batched,16,total,1.737054
+14,3,1,batched,17,witness_generation,0.013424
+14,3,1,batched,17,advice_commitment,0.613791
+14,3,1,batched,17,lookup_permuted_commitment,0.000001
+14,3,1,batched,17,grand_product_commitment,0.000002
+14,3,1,batched,17,vanishing_commitment,0.208214
+14,3,1,batched,17,advice_ifft,0.014533
+14,3,1,batched,17,quotient_evaluation,0.040532
+14,3,1,batched,17,quotient_commitment,0.421444
+14,3,1,batched,17,evaluation,0.004206
+14,3,1,batched,17,multiopen,0.420711
+14,3,1,batched,17,total,1.737300
+14,3,1,batched,18,witness_generation,0.013425
+14,3,1,batched,18,advice_commitment,0.613434
+14,3,1,batched,18,lookup_permuted_commitment,0.000002
+14,3,1,batched,18,grand_product_commitment,0.000002
+14,3,1,batched,18,vanishing_commitment,0.207967
+14,3,1,batched,18,advice_ifft,0.014519
+14,3,1,batched,18,quotient_evaluation,0.040478
+14,3,1,batched,18,quotient_commitment,0.420969
+14,3,1,batched,18,evaluation,0.004163
+14,3,1,batched,18,multiopen,0.420650
+14,3,1,batched,18,total,1.736075
+14,3,1,batched,19,witness_generation,0.013466
+14,3,1,batched,19,advice_commitment,0.613730
+14,3,1,batched,19,lookup_permuted_commitment,0.000002
+14,3,1,batched,19,grand_product_commitment,0.000003
+14,3,1,batched,19,vanishing_commitment,0.208089
+14,3,1,batched,19,advice_ifft,0.014518
+14,3,1,batched,19,quotient_evaluation,0.040479
+14,3,1,batched,19,quotient_commitment,0.421049
+14,3,1,batched,19,evaluation,0.004202
+14,3,1,batched,19,multiopen,0.420791
+14,3,1,batched,19,total,1.736769
+14,3,2,column by column,0,witness_generation,0.013609
+14,3,2,column by column,0,advice_commitment,0.334074
+14,3,2,column by column,0,lookup_permuted_commitment,0.000001
+14,3,2,column by column,0,grand_product_commitment,0.000003
+14,3,2,column by column,0,vanishing_commitment,0.113127
+14,3,2,column by column,0,advice_ifft,0.008866
+14,3,2,column by column,0,quotient_evaluation,0.023394
+14,3,2,column by column,0,quotient_commitment,0.226516
+14,3,2,column by column,0,evaluation,0.002172
+14,3,2,column by column,0,multiopen,0.228253
+14,3,2,column by column,0,total,0.950626
+14,3,2,column by column,1,witness_generation,0.013433
+14,3,2,column by column,1,advice_commitment,0.333790
+14,3,2,column by column,1,lookup_permuted_commitment,0.000001
+14,3,2,column by column,1,grand_product_commitment,0.000003
+14,3,2,column by column,1,vanishing_commitment,0.113380
+14,3,2,column by column,1,advice_ifft,0.008818
+14,3,2,column by column,1,quotient_evaluation,0.023418
+14,3,2,column by column,1,quotient_commitment,0.228866
+14,3,2,column by column,1,evaluation,0.002178
+14,3,2,column by column,1,multiopen,0.227999
+14,3,2,column by column,1,total,0.952314
+14,3,2,column by column,2,witness_generation,0.013435
+14,3,2,column by column,2,advice_commitment,0.329776
+14,3,2,column by column,2,lookup_permuted_commitment,0.000002
+14,3,2,column by column,2,grand_product_commitment,0.000003
+14,3,2,column by column,2,vanishing_commitment,0.111658
+14,3,2,column by column,2,advice_ifft,0.008846
+14,3,2,column by column,2,quotient_evaluation,0.023382
+14,3,2,column by column,2,quotient_commitment,0.229777
+14,3,2,column by column,2,evaluation,0.002164
+14,3,2,column by column,2,multiopen,0.227889
+14,3,2,column by column,2,total,0.947351
+14,3,2,column by column,3,witness_generation,0.013419
+14,3,2,column by column,3,advice_commitment,0.329532
+14,3,2,column by column,3,lookup_permuted_commitment,0.000001
+14,3,2,column by column,3,grand_product_commitment,0.000003
+14,3,2,column by column,3,vanishing_commitment,0.111800
+14,3,2,column by column,3,advice_ifft,0.008931
+14,3,2,column by column,3,quotient_evaluation,0.023333
+14,3,2,column by column,3,quotient_commitment,0.230026
+14,3,2,column by column,3,evaluation,0.002137
+14,3,2,column by column,3,multiopen,0.229274
+14,3,2,column by column,3,total,0.948887
+14,3,2,column by column,4,witness_generation,0.013442
+14,3,2,column by column,4,advice_commitment,0.329841
+14,3,2,column by column,4,lookup_permuted_commitment,0.000001
+14,3,2,column by column,4,grand_product_commitment,0.000003
+14,3,2,column by column,4,vanishing_commitment,0.112243
+14,3,2,column by column,4,advice_ifft,0.008896
+14,3,2,column by column,4,quotient_evaluation,0.023401
+14,3,2,column by column,4,quotient_commitment,0.230596
+14,3,2,column by column,4,evaluation,0.002185
+14,3,2,column by column,4,multiopen,0.226517
+14,3,2,column by column,4,total,0.947558
+14,3,2,column by column,5,witness_generation,0.013472
+14,3,2,column by column,5,advice_commitment,0.330162
+14,3,2,column by column,5,lookup_permuted_commitment,0.000001
+14,3,2,column by column,5,grand_product_commitment,0.000003
+14,3,2,column by column,5,vanishing_commitment,0.111661
+14,3,2,column by column,5,advice_ifft,0.008917
+14,3,2,column by column,5,quotient_evaluation,0.023373
+14,3,2,column by column,5,quotient_commitment,0.230037
+14,3,2,column by column,5,evaluation,0.002193
+14,3,2,column by column,5,multiopen,0.226208
+14,3,2,column by column,5,total,0.946475
+14,3,2,column by column,6,witness_generation,0.013458
+14,3,2,column by column,6,advice_commitment,0.329441
+14,3,2,column by column,6,lookup_permuted_commitment,0.000001
+14,3,2,column by column,6,grand_product_commitment,0.000003
+14,3,2,column by column,6,vanishing_commitment,0.112736
+14,3,2,column by column,6,advice_ifft,0.008842
+14,3,2,column by column,6,quotient_evaluation,0.023306
+14,3,2,column by column,6,quotient_commitment,0.229255
+14,3,2,column by column,6,evaluation,0.002190
+14,3,2,column by column,6,multiopen,0.226519
+14,3,2,column by column,6,total,0.946185
+14,3,2,column by column,7,witness_generation,0.013429
+14,3,2,column by column,7,advice_commitment,0.329904
+14,3,2,column by column,7,lookup_permuted_commitment,0.000002
+14,3,2,column by column,7,grand_product_commitment,0.000003
+14,3,2,column by column,7,vanishing_commitment,0.112897
+14,3,2,column by column,7,advice_ifft,0.008900
+14,3,2,column by column,7,quotient_evaluation,0.023387
+14,3,2,column by column,7,quotient_commitment,0.229975
+14,3,2,column by column,7,evaluation,0.002149
+14,3,2,column by column,7,multiopen,0.226541
+14,3,2,column by column,7,total,0.947612
+14,3,2,column by column,8,witness_generation,0.013431
+14,3,2,column by column,8,advice_commitment,0.331530
+14,3,2,column by column,8,lookup_permuted_commitment,0.000002
+14,3,2,column by column,8,grand_product_commitment,0.000003
+14,3,2,column by column,8,vanishing_commitment,0.111745
+14,3,2,column by column,8,advice_ifft,0.008910
+14,3,2,column by column,8,quotient_evaluation,0.023373
+14,3,2,column by column,8,quotient_commitment,0.229891
+14,3,2,column by column,8,evaluation,0.002142
+14,3,2,column by column,8,multiopen,0.227587
+14,3,2,column by column,8,total,0.949050
+14,3,2,column by column,9,witness_generation,0.013426
+14,3,2,column by column,9,advice_commitment,0.330964
+14,3,2,column by column,9,lookup_permuted_commitment,0.000002
+14,3,2,column by column,9,grand_product_commitment,0.000003
+14,3,2,column by column,9,vanishing_commitment,0.111662
+14,3,2,column by column,9,advice_ifft,0.008874
+14,3,2,column by column,9,quotient_evaluation,0.023381
+14,3,2,column by column,9,quotient_commitment,0.230028
+14,3,2,column by column,9,evaluation,0.002152
+14,3,2,column by column,9,multiopen,0.226546
+14,3,2,column by column,9,total,0.947451
+14,3,2,column by column,10,witness_generation,0.013418
+14,3,2,column by column,10,advice_commitment,0.330553
+14,3,2,column by column,10,lookup_permuted_commitment,0.000002
+14,3,2,column by column,10,grand_product_commitment,0.000003
+14,3,2,column by column,10,vanishing_commitment,0.111511
+14,3,2,column by column,10,advice_ifft,0.008883
+14,3,2,column by column,10,quotient_evaluation,0.023347
+14,3,2,column by column,10,quotient_commitment,0.229524
+14,3,2,column by column,10,evaluation,0.002178
+14,3,2,column by column,10,multiopen,0.226811
+14,3,2,column by column,10,total,0.946650
+14,3,2,column by column,11,witness_generation,0.013423
+14,3,2,column by column,11,advice_commitment,0.329931
+14,3,2,column by column,11,lookup_permuted_commitment,0.000002
+14,3,2,column by column,11,grand_product_commitment,0.000003
+14,3,2,column by column,11,vanishing_commitment,0.112114
+14,3,2,column by column,11,advice_ifft,0.008874
+14,3,2,column by column,11,quotient_evaluation,0.023395
+14,3,2,column by column,11,quotient_commitment,0.230349
+14,3,2,column by column,11,evaluation,0.002150
+14,3,2,column by column,11,multiopen,0.227694
+14,3,2,column by column,11,total,0.948351
+14,3,2,column by column,12,witness_generation,0.013407
+14,3,2,column by column,12,advice_commitment,0.330189
+14,3,2,column by column,12,lookup_permuted_commitment,0.000002
+14,3,2,column by column,12,grand_product_commitment,0.000003
+14,3,2,column by column,12,vanishing_commitment,0.111759
+14,3,2,column by column,12,advice_ifft,0.008899
+14,3,2,column by column,12,quotient_evaluation,0.023333
+14,3,2,column by column,12,quotient_commitment,0.230223
+14,3,2,column by column,12,evaluation,0.002192
+14,3,2,column by column,12,multiopen,0.227832
+14,3,2,column by column,12,total,0.948263
+14,3,2,column by column,13,witness_generation,0.013433
+14,3,2,column by column,13,advice_commitment,0.330275
+14,3,2,column by column,13,lookup_permuted_commitment,0.000002
+14,3,2,column by column,13,grand_product_commitment,0.000003
+14,3,2,column by column,13,vanishing_commitment,0.111664
+14,3,2,column by column,13,advice_ifft,0.008871
+14,3,2,column by column,13,quotient_evaluation,0.023509
+14,3,2,column by column,13,quotient_commitment,0.230172
+14,3,2,column by column,13,evaluation,0.002184
+14,3,2,column by column,13,multiopen,0.229027
+14,3,2,column by column,13,total,0.949553
+14,3,2,column by column,14,witness_generation,0.013427
+14,3,2,column by column,14,advice_commitment,0.330169
+14,3,2,column by column,14,lookup_permuted_commitment,0.000002
+14,3,2,column by column,14,grand_product_commitment,0.000003
+14,3,2,column by column,14,vanishing_commitment,0.111723
+14,3,2,column by column,14,advice_ifft,0.008917
+14,3,2,column by column,14,quotient_evaluation,0.023415
+14,3,2,column by column,14,quotient_commitment,0.228030
+14,3,2,column by column,14,evaluation,0.002187
+14,3,2,column by column,14,multiopen,0.228663
+14,3,2,column by column,14,total,0.946973
+14,3,2,column by column,15,witness_generation,0.013412
+14,3,2,column by column,15,advice_commitment,0.329978
+14,3,2,column by column,15,lookup_permuted_commitment,0.000002
+14,3,2,column by column,15,grand_product_commitment,0.000003
+14,3,2,column by column,15,vanishing_commitment,0.111714
+14,3,2,column by column,15,advice_ifft,0.008879
+14,3,2,column by column,15,quotient_evaluation,0.023385
+14,3,2,column by column,15,quotient_commitment,0.230373
+14,3,2,column by column,15,evaluation,0.002198
+14,3,2,column by column,15,multiopen,0.228329
+14,3,2,column by column,15,total,0.948709
+14,3,2,column by column,16,witness_generation,0.013430
+14,3,2,column by column,16,advice_commitment,0.332161
+14,3,2,column by column,16,lookup_permuted_commitment,0.000002
+14,3,2,column by column,16,grand_product_commitment,0.000003
+14,3,2,column by column,16,vanishing_commitment,0.111706
+14,3,2,column by column,16,advice_ifft,0.008906
+14,3,2,column by column,16,quotient_evaluation,0.023319
+14,3,2,column by column,16,quotient_commitment,0.229540
+14,3,2,column by column,16,evaluation,0.002195
+14,3,2,column by column,16,multiopen,0.226782
+14,3,2,column by column,16,total,0.948485
+14,3,2,column by column,17,witness_generation,0.013420
+14,3,2,column by column,17,advice_commitment,0.333780
+14,3,2,column by column,17,lookup_permuted_commitment,0.000002
+14,3,2,column by column,17,grand_product_commitment,0.000003
+14,3,2,column by column,17,vanishing_commitment,0.113391
+14,3,2,column by column,17,advice_ifft,0.008892
+14,3,2,column by column,17,quotient_evaluation,0.023333
+14,3,2,column by column,17,quotient_commitment,0.229568
+14,3,2,column by column,17,evaluation,0.002153
+14,3,2,column by column,17,multiopen,0.227177
+14,3,2,column by column,17,total,0.952148
+14,3,2,column by column,18,witness_generation,0.013412
+14,3,2,column by column,18,advice_commitment,0.330371
+14,3,2,column by column,18,lookup_permuted_commitment,0.000001
+14,3,2,column by column,18,grand_product_commitment,0.000003
+14,3,2,column by column,18,vanishing_commitment,0.111358
+14,3,2,column by column,18,advice_ifft,0.008870
+14,3,2,column by column,18,quotient_evaluation,0.023361
+14,3,2,column by column,18,quotient_commitment,0.229712
+14,3,2,column by column,18,evaluation,0.002167
+14,3,2,column by column,18,multiopen,0.226537
+14,3,2,column by column,18,total,0.946237
+14,3,2,column by column,19,witness_generation,0.013425
+14,3,2,column by column,19,advice_commitment,0.331935
+14,3,2,column by column,19,lookup_permuted_commitment,0.000002
+14,3,2,column by column,19,grand_product_commitment,0.000003
+14,3,2,column by column,19,vanishing_commitment,0.111665
+14,3,2,column by column,19,advice_ifft,0.008879
+14,3,2,column by column,19,quotient_evaluation,0.023386
+14,3,2,column by column,19,quotient_commitment,0.229761
+14,3,2,column by column,19,evaluation,0.002178
+14,3,2,column by column,19,multiopen,0.226904
+14,3,2,column by column,19,total,0.948559
+14,3,2,batched,0,witness_generation,0.013659
+14,3,2,batched,0,advice_commitment,0.315739
+14,3,2,batched,0,lookup_permuted_commitment,0.000001
+14,3,2,batched,0,grand_product_commitment,0.000003
+14,3,2,batched,0,vanishing_commitment,0.111579
+14,3,2,batched,0,advice_ifft,0.008801
+14,3,2,batched,0,quotient_evaluation,0.023837
+14,3,2,batched,0,quotient_commitment,0.228761
+14,3,2,batched,0,evaluation,0.002191
+14,3,2,batched,0,multiopen,0.227178
+14,3,2,batched,0,total,0.932305
+14,3,2,batched,1,witness_generation,0.013416
+14,3,2,batched,1,advice_commitment,0.315810
+14,3,2,batched,1,lookup_permuted_commitment,0.000002
+14,3,2,batched,1,grand_product_commitment,0.000003
+14,3,2,batched,1,vanishing_commitment,0.113080
+14,3,2,batched,1,advice_ifft,0.008846
+14,3,2,batched,1,quotient_evaluation,0.023334
+14,3,2,batched,1,quotient_commitment,0.226503
+14,3,2,batched,1,evaluation,0.002171
+14,3,2,batched,1,multiopen,0.229289
+14,3,2,batched,1,total,0.932877
+14,3,2,batched,2,witness_generation,0.013460
+14,3,2,batched,2,advice_commitment,0.315991
+14,3,2,batched,2,lookup_permuted_commitment,0.000001
+14,3,2,batched,2,grand_product_commitment,0.000003
+14,3,2,batched,2,vanishing_commitment,0.113477
+14,3,2,batched,2,advice_ifft,0.008862
+14,3,2,batched,2,quotient_evaluation,0.023380
+14,3,2,batched,2,quotient_commitment,0.229474
+14,3,2,batched,2,evaluation,0.002167
+14,3,2,batched,2,multiopen,0.230822
+14,3,2,batched,2,total,0.938058
+14,3,2,batched,3,witness_generation,0.013456
+14,3,2,batched,3,advice_commitment,0.315710
+14,3,2,batched,3,lookup_permuted_commitment,0.000001
+14,3,2,batched,3,grand_product_commitment,0.000003
+14,3,2,batched,3,vanishing_commitment,0.112835
+14,3,2,batched,3,advice_ifft,0.008897
+14,3,2,batched,3,quotient_evaluation,0.023316
+14,3,2,batched,3,quotient_commitment,0.229243
+14,3,2,batched,3,evaluation,0.002157
+14,3,2,batched,3,multiopen,0.230090
+14,3,2,batched,3,total,0.936152
+14,3,2,batched,4,witness_generation,0.013444
+14,3,2,batched,4,advice_commitment,0.316029
+14,3,2,batched,4,lookup_permuted_commitment,0.000001
+14,3,2,batched,4,grand_product_commitment,0.000003
+14,3,2,batched,4,vanishing_commitment,0.113162
+14,3,2,batched,4,advice_ifft,0.008860
+14,3,2,batched,4,quotient_evaluation,0.024170
+14,3,2,batched,4,quotient_commitment,0.230036
+14,3,2,batched,4,evaluation,0.002197
+14,3,2,batched,4,multiopen,0.229537
+14,3,2,batched,4,total,0.937866
+14,3,2,batched,5,witness_generation,0.013422
+14,3,2,batched,5,advice_commitment,0.316429
+14,3,2,batched,5,lookup_permuted_commitment,0.000002
+14,3,2,batched,5,grand_product_commitment,0.000003
+14,3,2,batched,5,vanishing_commitment,0.113330
+14,3,2,batched,5,advice_ifft,0.008957
+14,3,2,batched,5,quotient_evaluation,0.023445
+14,3,2,batched,5,quotient_commitment,0.229707
+14,3,2,batched,5,evaluation,0.002162
+14,3,2,batched,5,multiopen,0.228873
+14,3,2,batched,5,total,0.936761
+14,3,2,batched,6,witness_generation,0.013430
+14,3,2,batched,6,advice_commitment,0.315577
+14,3,2,batched,6,lookup_permuted_commitment,0.000002
+14,3,2,batched,6,grand_product_commitment,0.000003
+14,3,2,batched,6,vanishing_commitment,0.113850
+14,3,2,batched,6,advice_ifft,0.008883
+14,3,2,batched,6,quotient_evaluation,0.023375
+14,3,2,batched,6,quotient_commitment,0.228924
+14,3,2,batched,6,evaluation,0.002177
+14,3,2,batched,6,multiopen,0.228787
+14,3,2,batched,6,total,0.935445
+14,3,2,batched,7,witness_generation,0.014114
+14,3,2,batched,7,advice_commitment,0.316994
+14,3,2,batched,7,lookup_permuted_commitment,0.000002
+14,3,2,batched,7,grand_product_commitment,0.000003
+14,3,2,batched,7,vanishing_commitment,0.113422
+14,3,2,batched,7,advice_ifft,0.009963
+14,3,2,batched,7,quotient_evaluation,0.023475
+14,3,2,batched,7,quotient_commitment,0.230267
+14,3,2,batched,7,evaluation,0.002183
+14,3,2,batched,7,multiopen,0.229780
+14,3,2,batched,7,total,0.940635
+14,3,2,batched,8,witness_generation,0.013583
+14,3,2,batched,8,advice_commitment,0.317103
+14,3,2,batched,8,lookup_permuted_commitment,0.000001
+14,3,2,batched,8,grand_product_commitment,0.000003
+14,3,2,batched,8,vanishing_commitment,0.113472
+14,3,2,batched,8,advice_ifft,0.008900
+14,3,2,batched,8,quotient_evaluation,0.023450
+14,3,2,batched,8,quotient_commitment,0.230327
+14,3,2,batched,8,evaluation,0.002234
+14,3,2,batched,8,multiopen,0.229835
+14,3,2,batched,8,total,0.939346
+14,3,2,batched,9,witness_generation,0.013437
+14,3,2,batched,9,advice_commitment,0.315934
+14,3,2,batched,9,lookup_permuted_commitment,0.000001
+14,3,2,batched,9,grand_product_commitment,0.000003
+14,3,2,batched,9,vanishing_commitment,0.113223
+14,3,2,batched,9,advice_ifft,0.008906
+14,3,2,batched,9,quotient_evaluation,0.023394
+14,3,2,batched,9,quotient_commitment,0.230474
+14,3,2,batched,9,evaluation,0.002181
+14,3,2,batched,9,multiopen,0.229668
+14,3,2,batched,9,total,0.937654
+14,3,2,batched,10,witness_generation,0.014602
+14,3,2,batched,10,advice_commitment,0.319748
+14,3,2,batched,10,lookup_permuted_commitment,0.000001
+14,3,2,batched,10,grand_product_commitment,0.000003
+14,3,2,batched,10,vanishing_commitment,0.113428
+14,3,2,batched,10,advice_ifft,0.008910
+14,3,2,batched,10,quotient_evaluation,0.023484
+14,3,2,batched,10,quotient_commitment,0.230762
+14,3,2,batched,10,evaluation,0.002215
+14,3,2,batched,10,multiopen,0.228536
+14,3,2,batched,10,total,0.942119
+14,3,2,batched,11,witness_generation,0.013491
+14,3,2,batched,11,advice_commitment,0.315561
+14,3,2,batched,11,lookup_permuted_commitment,0.000001
+14,3,2,batched,11,grand_product_commitment,0.000003
+14,3,2,batched,11,vanishing_commitment,0.113099
+14,3,2,batched,11,advice_ifft,0.008857
+14,3,2,batched,11,quotient_evaluation,0.024151
+14,3,2,batched,11,quotient_commitment,0.230096
+14,3,2,batched,11,evaluation,0.002205
+14,3,2,batched,11,multiopen,0.228577
+14,3,2,batched,11,total,0.936571
+14,3,2,batched,12,witness_generation,0.013431
+14,3,2,batched,12,advice_commitment,0.316352
+14,3,2,batched,12,lookup_permuted_commitment,0.000002
+14,3,2,batched,12,grand_product_commitment,0.000003
+14,3,2,batched,12,vanishing_commitment,0.113376
+14,3,2,batched,12,advice_ifft,0.008943
+14,3,2,batched,12,quotient_evaluation,0.023369
+14,3,2,batched,12,quotient_commitment,0.229934
+14,3,2,batched,12,evaluation,0.002198
+14,3,2,batched,12,multiopen,0.230122
+14,3,2,batched,12,total,0.938158
+14,3,2,batched,13,witness_generation,0.013474
+14,3,2,batched,13,advice_commitment,0.316354
+14,3,2,batched,13,lookup_permuted_commitment,0.000001
+14,3,2,batched,13,grand_product_commitment,0.000003
+14,3,2,batched,13,vanishing_commitment,0.113536
+14,3,2,batched,13,advice_ifft,0.008924
+14,3,2,batched,13,quotient_evaluation,0.023376
+14,3,2,batched,13,quotient_commitment,0.230144
+14,3,2,batched,13,evaluation,0.002191
+14,3,2,batched,13,multiopen,0.231102
+14,3,2,batched,13,total,0.939536
+14,3,2,batched,14,witness_generation,0.013424
+14,3,2,batched,14,advice_commitment,0.316143
+14,3,2,batched,14,lookup_permuted_commitment,0.000002
+14,3,2,batched,14,grand_product_commitment,0.000003
+14,3,2,batched,14,vanishing_commitment,0.113163
+14,3,2,batched,14,advice_ifft,0.008913
+14,3,2,batched,14,quotient_evaluation,0.024107
+14,3,2,batched,14,quotient_commitment,0.230357
+14,3,2,batched,14,evaluation,0.002182
+14,3,2,batched,14,multiopen,0.228687
+14,3,2,batched,14,total,0.937418
+14,3,2,batched,15,witness_generation,0.013446
+14,3,2,batched,15,advice_commitment,0.316093
+14,3,2,batched,15,lookup_permuted_commitment,0.000002
+14,3,2,batched,15,grand_product_commitment,0.000003
+14,3,2,batched,15,vanishing_commitment,0.113389
+14,3,2,batched,15,advice_ifft,0.008927
+14,3,2,batched,15,quotient_evaluation,0.023351
+14,3,2,batched,15,quotient_commitment,0.231513
+14,3,2,batched,15,evaluation,0.002166
+14,3,2,batched,15,multiopen,0.229175
+14,3,2,batched,15,total,0.938497
+14,3,2,batched,16,witness_generation,0.013449
+14,3,2,batched,16,advice_commitment,0.316434
+14,3,2,batched,16,lookup_permuted_commitment,0.000002
+14,3,2,batched,16,grand_product_commitment,0.000003
+14,3,2,batched,16,vanishing_commitment,0.114384
+14,3,2,batched,16,advice_ifft,0.008958
+14,3,2,batched,16,quotient_evaluation,0.023614
+14,3,2,batched,16,quotient_commitment,0.230070
+14,3,2,batched,16,evaluation,0.002178
+14,3,2,batched,16,multiopen,0.230158
+14,3,2,batched,16,total,0.939685
+14,3,2,batched,17,witness_generation,0.013455
+14,3,2,batched,17,advice_commitment,0.317060
+14,3,2,batched,17,lookup_permuted_commitment,0.000002
+14,3,2,batched,17,grand_product_commitment,0.000003
+14,3,2,batched,17,vanishing_commitment,0.117035
+14,3,2,batched,17,advice_ifft,0.008949
+14,3,2,batched,17,quotient_evaluation,0.024070
+14,3,2,batched,17,quotient_commitment,0.230374
+14,3,2,batched,17,evaluation,0.002199
+14,3,2,batched,17,multiopen,0.230043
+14,3,2,batched,17,total,0.943629
+14,3,2,batched,18,witness_generation,0.013429
+14,3,2,batched,18,advice_commitment,0.316324
+14,3,2,batched,18,lookup_permuted_commitment,0.000001
+14,3,2,batched,18,grand_product_commitment,0.000003
+14,3,2,batched,18,vanishing_commitment,0.113422
+14,3,2,batched,18,advice_ifft,0.008923
+14,3,2,batched,18,quotient_evaluation,0.023349
+14,3,2,batched,18,quotient_commitment,0.230451
+14,3,2,batched,18,evaluation,0.002183
+14,3,2,batched,18,multiopen,0.229925
+14,3,2,batched,18,total,0.938443
+14,3,2,batched,19,witness_generation,0.013449
+14,3,2,batched,19,advice_commitment,0.316264
+14,3,2,batched,19,lookup_permuted_commitment,0.000002
+14,3,2,batched,19,grand_product_commitment,0.000003
+14,3,2,batched,19,vanishing_commitment,0.113469
+14,3,2,batched,19,advice_ifft,0.008931
+14,3,2,batched,19,quotient_evaluation,0.023285
+14,3,2,batched,19,quotient_commitment,0.230120
+14,3,2,batched,19,evaluation,0.002176
+14,3,2,batched,19,multiopen,0.230032
+14,3,2,batched,19,total,0.938154

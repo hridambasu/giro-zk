@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  prover:
+    name: Prover (${{ matrix.name }})
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        include:
+          - name: default features
+            features: batch,bits
+          - name: extra features
+            features: batch,bits,dev-graph,gadget-traces,thread-safe-region,sanity-checks,circuit-params
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo test --release --locked -p halo2_proofs --no-default-features --features ${{ matrix.features }}
+
+  bench-harness:
+    name: Formatting and benchmark harness
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo fmt --all --check
+      - run: cargo test --release --locked -p prover-bench
+      - run: cargo run --release --locked -p prover-bench --bin dense -- --k 10 --columns 5 --iterations 3
+
+  keccak:
+    name: zkEVM Keccak circuit
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: keccak-bench
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo fmt --check
+      - run: cargo test --release --locked
+      - run: cargo run --release --locked -- --iterations 3
