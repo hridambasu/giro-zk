@@ -1,0 +1,4 @@
+# zkevm-circuits uses unstable language features. This lets the pinned stable
+# compiler accept them.
+[env]
+RUSTC_BOOTSTRAP = "1"

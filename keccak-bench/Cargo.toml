@@ -1,0 +1,26 @@
+[package]
+name = "keccak-bench"
+version = "0.1.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+description = "Benchmarks the advice commitment on the Keccak circuit of zkevm-circuits"
+publish = false
+
+[workspace]
+
+[dependencies]
+clap = { version = "4", features = ["derive"] }
+halo2_proofs = { path = "../halo2_proofs", features = ["circuit-params"] }
+prover-bench = { path = "../prover-bench" }
+zkevm-circuits = { git = "https://github.com/privacy-scaling-explorations/zkevm-circuits", rev = "1e45a3d28b6b36684d4ad7813d6017b07a3818f8", features = ["test-circuits"] }
+
+# Make zkevm-circuits and its dependencies use the prover in this repository.
+[patch."https://github.com/privacy-scaling-explorations/halo2.git"]
+halo2_proofs = { path = "../halo2_proofs" }
+
+[patch."https://github.com/scroll-tech/halo2.git"]
+halo2_proofs = { path = "../halo2_proofs" }
+
+# Same patch as in the zkevm-circuits workspace.
+[patch."https://github.com/privacy-scaling-explorations/halo2curves.git"]
+halo2curves = { version = "0.1.0", features = ["derive_serde"] }
